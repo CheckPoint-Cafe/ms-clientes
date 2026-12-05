@@ -2,6 +2,7 @@ package cl.checkpoint.clientes.controller;
 
 import cl.checkpoint.clientes.model.Cliente;
 import cl.checkpoint.clientes.service.ClienteService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
 import java.util.List;
@@ -27,12 +28,12 @@ public class ClienteController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Cliente crear(@RequestBody Cliente item) {
+    public Cliente crear(@Valid @RequestBody Cliente item) {
         return service.crear(item);
     }
 
     @PutMapping("/{id}")
-    public Cliente actualizar(@PathVariable Long id, @RequestBody Cliente item) {
+    public Cliente actualizar(@PathVariable Long id, @Valid @RequestBody Cliente item) {
         return service.actualizar(id, item);
     }
 
